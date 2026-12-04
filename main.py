@@ -26,6 +26,10 @@ def main():
         print("entry.png is %d bytes, at or over the 1 MiB limit" % len(data),
               file=sys.stderr)
         return 1
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        print("entry.png is not a PNG file (bad magic bytes)",
+              file=sys.stderr)
+        return 1
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
     return 0
